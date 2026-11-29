@@ -171,15 +171,18 @@ for n, project in enumerate(projects):
 # deliberately uses a shorter skills section. Preserve both when regenerating.
 portfolio_skills = [
     ('Backend & APIs', ['PHP', 'Laravel', 'Node.js', 'Express.js', 'REST APIs', 'WordPress', 'WooCommerce']),
-    ('Frontend', ['Vue.js', 'Nuxt.js', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap', 'jQuery', 'AJAX']),
+    ('Frontend', ['Vue.js', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap', 'jQuery', 'AJAX']),
     ('Data & architecture', ['MySQL', 'MongoDB', 'Redis', 'SQL optimization', 'Multi-tenant SaaS', 'Microservices']),
     ('Real-time & security', ['Laravel Reverb', 'WebSockets', 'Role-based access control', 'Two-factor authentication']),
-    ('AI & automation', ['Generative AI', 'AI agents', 'n8n', 'Claude', 'Gemini', 'RAG pipelines', 'Vector databases', 'MCP workflows', 'Prompt engineering']),
+    ('AI & automation', ['Generative AI', 'AI agents', 'n8n', 'OpenAI', 'Claude', 'Gemini', 'RAG pipelines', 'Vector databases', 'MCP workflows', 'Prompt engineering']),
+    ('Cloud & hosting', ['AWS', 'DigitalOcean', 'Hivelocity', 'Hostinger']),
     ('Testing & delivery', ['Pest', 'Postman', 'Swagger / OpenAPI', 'Docker', 'Git', 'GitHub', 'Bitbucket', 'Sentry']),
+    ('Engineering practices', ['System design', 'Data structures & algorithms (DSA)', 'DBMS', 'SDLC', 'Agile']),
     ('Tools & collaboration', ['Jira', 'Slack', 'ClickUp', 'Asana']),
     ('Platforms & CRMs', ['Lovable', 'CheckoutChamp', 'Konnektive', 'Sticky CRM', 'Vrio', '29Next', 'Klaviyo', 'Maropost']),
+    ('Analytics & marketing', ['Google Tag Manager (GTM)', 'Google Analytics', 'Google Ads', 'Meta Ads']),
     ('Payment gateways', ['Stripe', 'PayPal', 'Razorpay', 'KNET', 'MyFatoorah']),
-    ('Messaging & notifications', ['Twilio', 'AWS SES', 'Firebase Cloud Messaging (FCM)', 'SMS Gateway APIs', 'Telegram Bot API']),
+    ('Messaging & notifications', ['Twilio', 'SendGrid', 'AWS SES', 'Firebase Cloud Messaging (FCM)', 'SMS Gateway APIs', 'Telegram Bot API']),
 ]
 skillrows = ''
 for n, (name, items) in enumerate(portfolio_skills, start=1):
