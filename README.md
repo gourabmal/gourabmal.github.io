@@ -1,25 +1,52 @@
-# Gourab Mal — Portfolio
+# Hi, I'm Gourab Mal 👋
 
-Welcome to my portfolio. I am Gourab Mal, a software engineer who enjoys building thoughtful, useful digital experiences. This website brings together my professional background, selected projects, skills, and ways to get in touch.
+**Senior Software Engineer · Laravel, PHP, Node.js & Vue.js**
 
-## About
+I build web applications, APIs, and AI-powered features that turn ideas into products people use every day. I have more than five years of experience across e-commerce, healthcare, travel, and SaaS projects. Most of my work is on the backend: clean APIs, solid data models, payment and messaging integrations, and features that hold up in production.
 
-The portfolio includes an overview of my experience, education, skills, courses, and awards, along with an accessible online version of my CV and downloadable copies.
+📍 West Bengal, India · 🌐 [gourabmal.github.io](https://gourabmal.github.io/)
+
+---
+
+## What I do
+
+- **Backend & APIs:** Laravel and PHP applications, Node.js/Express services, and well-documented REST APIs.
+- **Real-time features:** live chat and notifications with WebSockets and Laravel Reverb.
+- **AI integrations:** generative AI features, AI agents, RAG pipelines, and automation workflows with n8n, OpenAI, Claude, and Gemini.
+- **E-commerce & payments:** checkout flows and payment gateways including Stripe, PayPal, Razorpay, KNET, and MyFatoorah.
+- **Frontend:** Vue.js interfaces that pair with the backend I build.
+- **Delivery:** automated tests, API documentation, Docker, and deployments on AWS, DigitalOcean, and other hosts.
+
+## Tech I work with
+
+`PHP` `Laravel` `Node.js` `Express.js` `Vue.js` `JavaScript` `MySQL` `MongoDB` `Redis` `Laravel Reverb` `WebSockets` `Docker` `AWS` `Pest` `Postman` `OpenAI` `Claude` `Gemini` `n8n` `Twilio` `SendGrid` `Stripe`
 
 ## Selected work
 
-Explore projects across e-commerce, business, capital markets, and web tools. Each project page shares its purpose and highlights my contributions. The portfolio also features demonstrations of CartPilot and additional projects in website monitoring and AI-assisted article generation.
+| Project | What it is |
+| --- | --- |
+| **URL Shortner** | Link management platform with Super Admin, Admin, and Member roles, invitation-based onboarding, and role-scoped dashboards. |
+| **wntochat** | Social networking app with a news feed, friends, groups, and real-time one-to-one and group chat. |
+| **CHIPS** | Electronics e-commerce store with inventory, regional payment gateways, and SMS notifications. |
+| **AI Article Generator & SEO Optimizer** | WordPress plugin that brings AI article generation and SEO suggestions into the dashboard. |
+| **High Quality Meats** | E-commerce platform with order management, payments, and a custom admin dashboard. |
+| **Website Monitoring Tool** | Automated screenshot comparison that detects visual changes on websites and sends alerts. |
 
-## The website
+See the full list, with screenshots and details, on the [portfolio](https://gourabmal.github.io/#work).
 
-Designed as a responsive, easy-to-navigate experience, the site works across desktop and mobile screens. Its visual identity, project imagery, and typography are crafted to present my work clearly and consistently.
+## How I work
 
-## Contact
+I like understanding how things work before changing them. I write maintainable code, test what matters, and document APIs so the next person can pick things up easily. I'm comfortable in Agile teams and care about system design, solid data modelling, and performance.
 
-Thank you for taking the time to explore my work. Visit the portfolio to learn more about my experience and projects, view my CV, and find my contact and professional profile links.
+## Beyond code
 
-## Maintaining this version
+I hold a B.Tech in Computer Science & Engineering, and I keep learning through courses on AI agents, MCP, and modern web development. Outside work, I write articles, explore new technologies, and enjoy creative writing: poems and stories.
 
-New project pages include URL Shortner, Naksha Bazar, and wntochat. URL Shortner is not described as multi-tenant, and Naksha Bazar has no live client link. wntochat uses screenshots captured from a local run of the app with fictional demo data.
+## Let's connect
 
-Edit `scripts/build_site.py` and run `python3 scripts/build_site.py` to regenerate the pages. Keep the PDF and Word downloads in `assets/docs/` synchronized. Do not create or update ZIP archives.
+I'm open to full-time and contract opportunities in web development, backend engineering, and AI integrations.
+
+- 📧 [gourabmal4@gmail.com](mailto:gourabmal4@gmail.com)
+- 💼 [LinkedIn](https://www.linkedin.com/in/gourabmal/)
+- 🐙 [GitHub](https://github.com/gourabmal)
+- 📄 [View my CV](https://gourabmal.github.io/cv.html)
