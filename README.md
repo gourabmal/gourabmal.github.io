@@ -20,6 +20,6 @@ Thank you for taking the time to explore my work. Visit the portfolio to learn m
 
 ## Maintaining this version
 
-New project pages include URL Shortner, Naksha Bazar, and wntochat. URL Shortner is not described as multi-tenant, and Naksha Bazar has no live client link. wntochat uses an illustrated cover; detailed features are pending verification.
+New project pages include URL Shortner, Naksha Bazar, and wntochat. URL Shortner is not described as multi-tenant, and Naksha Bazar has no live client link. wntochat uses screenshots captured from a local run of the app with fictional demo data.
 
 Edit `scripts/build_site.py` and run `python3 scripts/build_site.py` to regenerate the pages. Keep the PDF and Word downloads in `assets/docs/` synchronized. Do not create or update ZIP archives.

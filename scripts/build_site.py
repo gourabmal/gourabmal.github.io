@@ -90,47 +90,65 @@ projects = [
     dict(file='url-shortner.html', name='URL Shortner', category='Link management', filter='applications', image='url-shortner.png', color='blue', width=1366, height=633,
          intro='Shorter links. Simpler management.', description='A URL management application with short link creation, team invitations, and role-based access.',
          stack=['Laravel', 'PHP', 'MySQL', 'Docker'],
-         overview='A URL shortening application with three access levels. Super Admins oversee companies and platform settings, Admins manage their company’s team and links, and Members create and manage their own short URLs.',
+         overview='A link management platform where each company gets its own workspace. One shared login sends every user to a dashboard built for their role: Super Admins run the whole platform, Admins run a single company and its team, and Members create and track their own short links. New users never self-register; they join through emailed invitations.',
          detail_label='PROJECT HIGHLIGHTS', detail_title='Inside the platform.',
-         contributions=['Company onboarding and email invitations for Admins and Members, with account setup and password creation.', 'Separate dashboards and link visibility for platform, company, and individual users.', 'Short URL creation, link activity summaries, and global branding settings.'],
+         links=[('User documentation', 'https://url-shortner-demo.pages.dev/')],
+         contributions=['One login screen that reads each account’s role and routes it to the matching dashboard.', 'Invitation-only onboarding: emailed invite, accept page, and password setup, with status tracked automatically.', 'Link visibility scoped by role, from a single user’s links up to every link on the platform.', 'Global branding settings for the logo, favicon, and footer copyright.'],
+         roles=[
+             ('Super Admin', 'Entire platform · all companies', ['Platform-wide dashboard: companies, admins, members, and short links generated.', 'Onboards a company by creating it and inviting its primary Admin in one step.', 'Tracks every invitation until the Admin accepts and sets a password.', 'Views every short link created in every company.', 'Manages site settings: logo, favicon, and footer copyright.']),
+             ('Admin', 'One company workspace', ['Company dashboard showing team size and link activity.', 'Grows the team by inviting more Admins or Members by email.', 'Creates short URLs for the company.', 'Sees every short link created by anyone in the company.']),
+             ('Member', 'Their own links, inside a company', ['Personal dashboard of their own link activity.', 'Creates short URLs from long destination links.', 'Views and manages only the links they created.']),
+         ],
+         flow=[('Invite', 'A Super Admin invites a company’s first Admin, or an Admin invites a teammate.'), ('Email', 'The invitee receives an automated email with a secure link.'), ('Accept', 'They confirm the invitation on the Accept Invitation page.'), ('Set password', 'They create a password, the account activates, and the invite status updates.')],
+         matrix=[
+             ('Log in and manage own profile & password', (1, 1, 1)),
+             ('Create a company and invite its primary Admin', (1, 0, 0)),
+             ('Invite Admins and Members within a company', (0, 1, 0)),
+             ('Create short URLs', (0, 1, 1)),
+             ('View own short URLs', (0, 1, 1)),
+             ('View all short URLs in own company', (0, 1, 0)),
+             ('View all short URLs across all companies', (1, 0, 0)),
+             ('Manage global site settings', (1, 0, 0)),
+         ],
          gallery=[('url-shortner-create.png', 'The URL creation screen lets team members enter a destination and generate a short link.')]),
+    dict(file='wntochat.html', name='wntochat', category='Social networking app', filter='applications', image='wntochat.jpg', color='sage', width=1440, height=900,
+         intro='Posts, friends, and real-time chat.', description='A social networking platform with a news feed, friends, groups, and real-time one-to-one and group chat.',
+         stack=['Laravel', 'Vue.js', 'Laravel Reverb', 'WebSockets'],
+         overview='wntochat is a social networking web application for individuals, businesses, and organisations. Members share posts with photos, like and comment, connect with friends, browse news and events, and chat one-to-one or in groups. An admin panel manages users, news, and events.',
+         detail_label='PROJECT HIGHLIGHTS', detail_title='Inside the platform.',
+         contributions=['News feed with photo posts, likes, comments, and a virtual gallery.', 'Friend requests and suggestions, plus profiles for individual, business, and organisation accounts.', 'Real-time private and group chat over WebSockets with Laravel Reverb.', 'Admin panel for managing users, news, and events.'],
+         gallery=[('wntochat-chat.jpg', 'One-to-one chat: new messages arrive instantly over Laravel Reverb WebSockets.'), ('wntochat-admin.jpg', 'The admin panel for managing users, news, and events.')]),
+    dict(file='chips.html', name='CHIPS', category='E-commerce', filter='commerce', image='chips.jpg', color='sand', width=1440, height=900,
+         intro='The backend behind an electronics store.', description='Electronics commerce with inventory management, regional payments, and SMS notifications.',
+         stack=['Laravel', 'MySQL', 'KNET', 'MyFatoorah'],
+         overview='An electronics e-commerce application with products, categories, brands, stores, offers, and search. The website supports separate checkout flows for guests and registered customers.',
+         contributions=['Worked on product and inventory functionality and optimized the MySQL schema.', 'Integrated KNET and MyFatoorah payments and SMS notifications.', 'Supported admin-managed homepage sections, coupon management, and tax configurations.']),
+    dict(file='ai-article-generator.html', name='AI Article Generator & SEO Optimizer', category='AI integration', filter='automation', image=None, color='sage',
+         intro='AI-assisted writing, inside WordPress.', description='A custom plugin bringing Claude-powered article generation and SEO suggestions into the WordPress dashboard.',
+         stack=['WordPress', 'PHP', 'Claude API'],
+         overview='A custom WordPress plugin that integrates Claude for article generation, keyword analysis, and SEO suggestions directly within the publishing workflow.',
+         contributions=['Built the plugin using PHP and the Claude API.', 'Added article generation and keyword analysis within the WordPress dashboard.', 'Included SEO suggestions to support content editing.']),
+    dict(file='high-quality-meats.html', name='High Quality Meats', category='E-commerce', filter='commerce', image='highqualitymeats.jpg', color='sage',
+         intro='From product discovery to checkout.', description='An e-commerce platform with order management, payments, and a custom admin dashboard.',
+         stack=['Laravel', 'MySQL', 'REST APIs', 'Payments'],
+         overview='An e-commerce website for meat products, with product, category, order, and content management through an admin panel.',
+         contributions=['Developed the e-commerce application and its admin features using Laravel.', 'Integrated online payments alongside a Cash on Delivery checkout option.', 'Worked on coupon management, tipping options, tax configuration, and notifications.']),
     dict(file='naksha-bazar.html', name='Naksha Bazar', category='Jewellery e-commerce', filter='commerce', image='naksha-bazar.png', color='sand', width=1440, height=605,
          intro='Jewellery discovery, made simple.', description='A jewellery storefront with category browsing, product discovery, a shopping cart, and custom design enquiries.',
          stack=['E-commerce', 'Product catalogue', 'Custom enquiries'],
          overview='An online jewellery storefront that brings collections, product information, and custom design enquiries into one shopping experience. Visitors can explore categories, browse new arrivals and best sellers, and view individual products.',
          detail_label='PROJECT HIGHLIGHTS', detail_title='Inside the storefront.',
          contributions=['Category navigation and product search across rings, earrings, pendants, and bracelets.', 'Product detail pages, a shopping cart, and customer account flows.', 'A dedicated enquiry flow for custom design requests.']),
-    dict(file='wntochat.html', name='wntochat', category='Vue.js application', filter='applications', image=None, visual='vue', color='sage',
-         intro='A project built with Vue.js.', description='A Vue.js web application from my frontend development work.',
-         stack=['Vue.js'],
-         overview='wntochat is a Vue.js-based web application. The project cover is a technology illustration, rather than a screenshot of the application.',
-         detail_label='TECHNOLOGY', detail_title='Vue.js frontend.',
-         contributions=['Worked on the project using Vue.js.']),
-    dict(file='high-quality-meats.html', name='High Quality Meats', category='E-commerce', filter='commerce', image='highqualitymeats.jpg', color='sage',
-         intro='From product discovery to checkout.', description='An e-commerce platform with order management, payments, and a custom admin dashboard.',
-         stack=['Laravel', 'MySQL', 'REST APIs', 'Payments'],
-         overview='An e-commerce website for meat products, with product, category, order, and content management through an admin panel.',
-         contributions=['Developed the e-commerce application and its admin features using Laravel.', 'Integrated online payments alongside a Cash on Delivery checkout option.', 'Worked on coupon management, tipping options, tax configuration, and notifications.']),
-    dict(file='chips.html', name='CHIPS', category='E-commerce', filter='commerce', image='chips.jpg', color='sand',
-         intro='The backend behind an electronics store.', description='Electronics commerce with inventory management, regional payments, and SMS notifications.',
-         stack=['Laravel', 'MySQL', 'KNET', 'MyFatoorah'],
-         overview='An electronics e-commerce application with products, categories, brands, stores, offers, and search. The website supports separate checkout flows for guests and registered customers.',
-         contributions=['Worked on product and inventory functionality and optimized the MySQL schema.', 'Integrated KNET and MyFatoorah payments and SMS notifications.', 'Supported admin-managed homepage sections, coupon management, and tax configurations.']),
-    dict(file='kenosis.html', name='Kenosis', category='Healthcare CMS', filter='cms', image='kenosis.jpg', color='blue',
-         intro='Healthcare content, thoughtfully organized.', description='A CMS website for patient feedback, medical expert assessments, and healthcare information.',
-         stack=['Laravel', 'PHP', 'CMS'],
-         overview='A healthcare CMS website covering medical experts, hospitals, feedback, and assessments across Oncology, Haematology, Transplant, and Critical Care.',
-         contributions=['Developed the CMS website for managing healthcare content and assessments.', 'Worked on admin-managed categories, subcategories, and informational content.', 'Added an enquiry form with CAPTCHA for visitors to contact the organization.']),
     dict(file='website-monitoring.html', name='Website Monitoring Tool', category='Automation', filter='automation', image='websitemonitoring.jpg', color='lavender',
          intro='Spot changes. Stay informed.', description='Automated screenshot comparison and alerts for visual changes across websites.',
          stack=['Node.js', 'Puppeteer', 'Alerts'],
          overview='A website monitoring tool that captures and compares screenshots to detect visual changes and send alerts.',
          contributions=['Used Node.js and Puppeteer to capture website screenshots.', 'Implemented screenshot comparisons to detect visual changes.', 'Added automated alerts to surface detected changes.']),
-    dict(file='ai-article-generator.html', name='AI Article Generator & SEO Optimizer', category='AI integration', filter='automation', image=None, color='sage',
-         intro='AI-assisted writing, inside WordPress.', description='A custom plugin bringing Claude-powered article generation and SEO suggestions into the WordPress dashboard.',
-         stack=['WordPress', 'PHP', 'Claude API'],
-         overview='A custom WordPress plugin that integrates Claude for article generation, keyword analysis, and SEO suggestions directly within the publishing workflow.',
-         contributions=['Built the plugin using PHP and the Claude API.', 'Added article generation and keyword analysis within the WordPress dashboard.', 'Included SEO suggestions to support content editing.']),
+    dict(file='kenosis.html', name='Kenosis', category='Healthcare CMS', filter='cms', image='kenosis.jpg', color='blue',
+         intro='Healthcare content, thoughtfully organized.', description='A CMS website for patient feedback, medical expert assessments, and healthcare information.',
+         stack=['Laravel', 'PHP', 'CMS'],
+         overview='A healthcare CMS website covering medical experts, hospitals, feedback, and assessments across Oncology, Haematology, Transplant, and Critical Care.',
+         contributions=['Developed the CMS website for managing healthcare content and assessments.', 'Worked on admin-managed categories, subcategories, and informational content.', 'Added an enquiry form with CAPTCHA for visitors to contact the organization.']),
     dict(file='first-axis-capital.html', name='First Axis Capital', category='Finance CMS', filter='cms', image='firstaxiscapital.jpg', color='sand',
          intro='A structured way to manage enquiries.', description='A CMS website with funding requests, partner onboarding forms, and centralized content management.',
          stack=['PHP', 'MySQL', 'JavaScript'],
@@ -200,11 +218,30 @@ main = head('Senior Software Engineer', 'Gourab Mal — 5+ years in web developm
 </main>''' + footer()
 (ROOT/'index.html').write_text(main)
 
+def case_links(p):
+    if not p.get('links'):
+        return ''
+    return '<div class="case-links">' + ''.join(f'<a class="button" href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)} <span aria-hidden="true">↗</span></a>' for label, url in p['links']) + '</div>'
+
+def role_sections(p):
+    if not p.get('roles'):
+        return ''
+    cards = ''.join(f'<article class="role-card"><p class="role-scope">{e(scope)}</p><h3>{e(name)}</h3><ul>' + ''.join('<li>'+e(x)+'</li>' for x in items) + '</ul></article>' for name, scope, items in p['roles'])
+    html = f'<section class="shell case-roles" aria-labelledby="roles-title"><p class="eyebrow">ROLES & ACCESS</p><h2 id="roles-title">Three roles. Three views of the system.</h2><div class="role-grid">{cards}</div></section>'
+    if p.get('flow'):
+        steps = ''.join(f'<li><span class="flow-num">{n:02d}</span><strong>{e(t)}</strong><p>{e(d)}</p></li>' for n, (t, d) in enumerate(p['flow'], 1))
+        html += f'<section class="shell case-flow" aria-labelledby="flow-title"><p class="eyebrow">ONBOARDING</p><h2 id="flow-title">How people join.</h2><ol class="flow-steps">{steps}</ol></section>'
+    if p.get('matrix'):
+        heads = ''.join(f'<th scope="col">{e(r[0])}</th>' for r in p['roles'])
+        rows = ''.join('<tr><th scope="row">'+e(cap)+'</th>' + ''.join('<td>'+('<span class="yes" aria-label="Yes">✓</span>' if v else '<span class="no" aria-label="No">—</span>')+'</td>' for v in vals) + '</tr>' for cap, vals in p['matrix'])
+        html += f'<section class="shell case-matrix" aria-labelledby="matrix-title"><p class="eyebrow">PERMISSION MATRIX</p><h2 id="matrix-title">Who can do what.</h2><div class="matrix-wrap"><table><thead><tr><th scope="col">Capability</th>{heads}</tr></thead><tbody>{rows}</tbody></table></div></section>'
+    return html
+
 for p in projects:
     gallery = ''.join(f'<figure class="project-shot"><img src="assets/jpg/{e(filename)}" alt="{e(caption)}" loading="lazy"><figcaption>{e(caption)}</figcaption></figure>' for filename, caption in p.get('gallery', []))
     if gallery:
         gallery = '<section class="shell project-gallery" aria-label="Project screenshots">' + gallery + '</section>'
-    content = head(f"{p['name']} — {p['category']} Project",p['description'],p['file']) + f'''<main id="main"><section class="case-hero shell"><a class="back-link" href="https://gourabmal.github.io/#work">← Back to selected work</a><p class="eyebrow">{p['category']} / PROJECT OVERVIEW</p><h1>{e(p['name'])}</h1><p class="case-lede">{p['intro']}</p>{tags(p['stack'])}</section><div class="shell"><div class="case-image {p['color']}">{project_visual(p,True)}</div></div><section class="section shell case-content"><div><p class="eyebrow">THE PROJECT</p><h2>What it does.</h2><p>{p['overview']}</p></div><div><p class="eyebrow">{p.get("detail_label", "MY CONTRIBUTION")}</p><h2>{p.get("detail_title", "What I worked on.")}</h2><ul>{''.join('<li>'+x+'</li>' for x in p['contributions'])}</ul></div></section>{gallery}<div class="case-bottom shell"><a class="button primary" href="https://gourabmal.github.io/#contact">Let’s talk about your project ↗</a><a class="text-link" href="https://gourabmal.github.io/#work">More selected work →</a></div></main>''' + footer()
+    content = head(f"{p['name']} — {p['category']} Project",p['description'],p['file']) + f'''<main id="main"><section class="case-hero shell"><a class="back-link" href="https://gourabmal.github.io/#work">← Back to selected work</a><p class="eyebrow">{p['category']} / PROJECT OVERVIEW</p><h1>{e(p['name'])}</h1><p class="case-lede">{p['intro']}</p>{tags(p['stack'])}{case_links(p)}</section><div class="shell"><div class="case-image {p['color']}">{project_visual(p,True)}</div></div><section class="section shell case-content"><div><p class="eyebrow">THE PROJECT</p><h2>What it does.</h2><p>{p['overview']}</p></div><div><p class="eyebrow">{p.get("detail_label", "MY CONTRIBUTION")}</p><h2>{p.get("detail_title", "What I worked on.")}</h2><ul>{''.join('<li>'+x+'</li>' for x in p['contributions'])}</ul></div></section>{role_sections(p)}{gallery}<div class="case-bottom shell"><a class="button primary" href="https://gourabmal.github.io/#contact">Let’s talk about your project ↗</a><a class="text-link" href="https://gourabmal.github.io/#work">More selected work →</a></div></main>''' + footer()
     (ROOT/p['file']).write_text(content)
 
 # An accessible HTML CV and matching PDF/Word downloads share the same source.
