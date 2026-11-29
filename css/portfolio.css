@@ -26,3 +26,8 @@
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 img{-webkit-user-drag:none}
 input,textarea,[contenteditable="true"],[contenteditable="true"] *,[data-copy-allowed],[data-copy-allowed] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+/* Additional project screenshots and the illustrated Vue.js project cover. */
+.project-gallery{margin-bottom:60px}.project-shot{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:white}.project-shot img{width:100%;height:auto}.project-shot figcaption{padding:18px 24px;font-size:14px;color:var(--muted)}
+.vue-visual{width:100%;max-width:700px;min-height:200px;padding:26px;display:flex;align-items:center;justify-content:center;gap:28px;background:#fffdf9;border:1px solid #d4ddd1;border-radius:8px;box-shadow:0 12px 32px #17352c0c}.vue-visual svg{width:26%;max-width:150px;flex-shrink:0}.vue-visual strong{display:block;font-size:clamp(24px,3vw,42px);color:var(--ink);letter-spacing:-.04em}.vue-visual span{display:block;font-size:14px;color:var(--teal)}.vue-visual small{display:block;margin-top:18px;font-size:12px;color:var(--muted)}.case-image .vue-visual{min-height:300px}
+@media(max-width:620px){.vue-visual{padding:20px;gap:18px;min-height:160px}.case-image .vue-visual{min-height:220px}.vue-visual strong{font-size:27px}.vue-visual span{font-size:13px}.vue-visual small{font-size:11px}.project-shot figcaption{padding:14px 18px}}

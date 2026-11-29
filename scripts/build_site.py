@@ -8,12 +8,6 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = 'https://gourabmal.github.io/'
 PAGES = []
-LEGACY_URLS = {
-    'project-1.html': 'high-quality-meats.html',
-    'project-2.html': 'chips.html',
-    'project-3.html': 'kenosis.html',
-    'project-4.html': 'first-axis-capital.html',
-}
 NS = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
 with ZipFile(ROOT / 'assets/docs/Gourab_Mal_CV.docx') as z:
     doc = ET.fromstring(z.read('word/document.xml'))
@@ -61,13 +55,13 @@ def head(title, description, file):
         page['author'] = {'@id': person['@id']}
     if file == 'index.html':
         graph.append({'@type': 'WebSite', '@id': BASE_URL + '#website', 'name': 'Gourab Mal', 'url': BASE_URL, 'publisher': {'@id': person['@id']}})
-    elif file != 'thankyou.html':
+    else:
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Gourab Mal', 'item': BASE_URL},
             {'@type': 'ListItem', 'position': 2, 'name': title, 'item': url},
         ]})
     structured_data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('<', '\\u003c')
-    robots = 'noindex, follow' if file == 'thankyou.html' else 'index, follow, max-image-preview:large'
+    robots = 'index, follow, max-image-preview:large'
     return f'''<!doctype html>
 <html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(page_title)}</title><meta name="description" content="{e(description)}">
@@ -93,6 +87,25 @@ def footer():
     return '''<footer class="site-footer"><div class="shell footer-inner"><a class="footer-name" href="https://gourabmal.github.io/">Gourab Mal<span>Software engineer. Curious by nature.</span></a><div><a href="https://github.com/gourabmal" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/gourabmal/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="#main">Back to top ↑</a></div><small>© 2026 Gourab Mal</small></div></footer></body></html>'''
 
 projects = [
+    dict(file='url-shortner.html', name='URL Shortner', category='Link management', filter='applications', image='url-shortner.png', color='blue', width=1366, height=633,
+         intro='Shorter links. Simpler management.', description='A URL management application with short link creation, team invitations, and role-based access.',
+         stack=['Laravel', 'PHP', 'MySQL', 'Docker'],
+         overview='A URL shortening application with three access levels. Super Admins oversee companies and platform settings, Admins manage their company’s team and links, and Members create and manage their own short URLs.',
+         detail_label='PROJECT HIGHLIGHTS', detail_title='Inside the platform.',
+         contributions=['Company onboarding and email invitations for Admins and Members, with account setup and password creation.', 'Separate dashboards and link visibility for platform, company, and individual users.', 'Short URL creation, link activity summaries, and global branding settings.'],
+         gallery=[('url-shortner-create.png', 'The URL creation screen lets team members enter a destination and generate a short link.')]),
+    dict(file='naksha-bazar.html', name='Naksha Bazar', category='Jewellery e-commerce', filter='commerce', image='naksha-bazar.png', color='sand', width=1440, height=605,
+         intro='Jewellery discovery, made simple.', description='A jewellery storefront with category browsing, product discovery, a shopping cart, and custom design enquiries.',
+         stack=['E-commerce', 'Product catalogue', 'Custom enquiries'],
+         overview='An online jewellery storefront that brings collections, product information, and custom design enquiries into one shopping experience. Visitors can explore categories, browse new arrivals and best sellers, and view individual products.',
+         detail_label='PROJECT HIGHLIGHTS', detail_title='Inside the storefront.',
+         contributions=['Category navigation and product search across rings, earrings, pendants, and bracelets.', 'Product detail pages, a shopping cart, and customer account flows.', 'A dedicated enquiry flow for custom design requests.']),
+    dict(file='wntochat.html', name='wntochat', category='Vue.js application', filter='applications', image=None, visual='vue', color='sage',
+         intro='A project built with Vue.js.', description='A Vue.js web application from my frontend development work.',
+         stack=['Vue.js'],
+         overview='wntochat is a Vue.js-based web application. The project cover is a technology illustration, rather than a screenshot of the application.',
+         detail_label='TECHNOLOGY', detail_title='Vue.js frontend.',
+         contributions=['Worked on the project using Vue.js.']),
     dict(file='high-quality-meats.html', name='High Quality Meats', category='E-commerce', filter='commerce', image='highqualitymeats.jpg', color='sage',
          intro='From product discovery to checkout.', description='An e-commerce platform with order management, payments, and a custom admin dashboard.',
          stack=['Laravel', 'MySQL', 'REST APIs', 'Payments'],
@@ -126,15 +139,18 @@ projects = [
 ]
 
 def project_visual(project, hero=False):
+    if project.get('visual') == 'vue':
+        return '''<div class="vue-visual" role="img" aria-label="wntochat project cover with the Vue.js symbol; illustration, not an application screenshot"><svg viewBox="0 0 200 174" aria-hidden="true"><path fill="#41b883" d="M0 0h40l60 104L160 0h40L100 174z"/><path fill="#35495e" d="M40 0h35l25 43 25-43h35l-60 104z"/></svg><div><strong>wntochat</strong><span>Vue.js web application</span><small>Illustrated project cover</small></div></div>'''
     if project['image']:
-        return f'<img src="assets/jpg/{project["image"]}" alt="{e(project["name"])} website preview" loading="{"eager" if hero else "lazy"}" width="1280" height="769">'
+        return f'<img src="assets/jpg/{project["image"]}" alt="{e(project["name"])} website preview" loading="{"eager" if hero else "lazy"}" width="{project.get("width", 1280)}" height="{project.get("height", 769)}">'
     return '''<div class="writing-visual" aria-label="Illustration of an AI-assisted article workflow"><div class="editor-toolbar"><span></span><span></span><span></span><small>WORDPRESS × CLAUDE</small></div><div class="editor-paper"><span class="editor-label">IDEA → FIRST DRAFT</span><strong>A little inspiration.<br>A head start on writing.</strong><i></i><i></i><i></i><div class="editor-bottom"><span>Article generation</span><span>SEO suggestions</span></div></div></div>'''
 
 cards = ''
 for n, project in enumerate(projects):
     cards += f'''<article class="project-card" data-category="{project['filter']}"><a class="project-image {project['color']}" href="{project['file']}" aria-label="View {e(project['name'])} project">{project_visual(project)}<span class="project-open" aria-hidden="true">↗</span></a><div class="project-meta"><span>{project['category']}</span><span>0{n+1}</span></div><h3><a href="{project['file']}">{e(project['name'])}</a></h3><p>{project['description']}</p>{tags(project['stack'])}</article>'''
 
-# Use the same skills inventory on the homepage and in the HTML CV.
+# The website has room for the full portfolio inventory; the downloadable CV
+# deliberately uses a shorter skills section. Preserve both when regenerating.
 portfolio_skills = [
     ('Backend & APIs', ['PHP', 'Laravel', 'Node.js', 'Express.js', 'REST APIs', 'WordPress', 'WooCommerce']),
     ('Frontend', ['Vue.js', 'Nuxt.js', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap', 'jQuery', 'AJAX']),
@@ -174,7 +190,7 @@ main = head('Senior Software Engineer', 'Gourab Mal — 5+ years in web developm
 <div class="hero-art" aria-label="Areas of engineering experience"><span class="art-index">A LOOK UNDER THE HOOD</span><div class="art-grid"></div><div class="system-node node-ui"><span class="node-icon">&lt;/&gt;</span><div><small>THE INTERFACE</small><strong>Web applications</strong><p>Vue.js · JavaScript</p></div></div><div class="system-connector connector-one"></div><div class="system-node node-api"><span class="node-icon">&#123; &#125;</span><div><small>THE CONNECTION</small><strong>Backend & APIs</strong><p>Laravel · PHP · Node.js</p></div><span class="node-signal"></span></div><div class="system-connector connector-two"></div><div class="system-node node-data"><span class="node-icon">≋</span><div><small>THE FOUNDATION</small><strong>Data & integrations</strong><p>MySQL · MongoDB · AI</p></div></div><div class="art-caption"><span class="tiny-dot"></span>Different layers. One connected experience.</div></div></section>
 <div class="stack-strip"><div class="shell"><span>MY EVERYDAY TOOLKIT</span><p>Laravel <i>·</i> PHP <i>·</i> Node.js <i>·</i> Vue.js <i>·</i> MySQL <i>·</i> n8n</p></div></div>
 <section id="work" class="section shell"><div class="section-heading"><div><p class="eyebrow">01 / SELECTED WORK</p><h2>Ideas, brought<br>to the browser.</h2></div><p>A selection of web applications, integrations, and tools I’ve worked on. Explore the details behind each project.</p></div>
-<div class="filters" role="group" aria-label="Filter projects"><button data-filter="all" aria-pressed="true">All work <span>06</span></button><button data-filter="commerce" aria-pressed="false">E-commerce</button><button data-filter="automation" aria-pressed="false">AI & automation</button><button data-filter="cms" aria-pressed="false">CMS websites</button></div><p class="sr-only" id="filter-status" aria-live="polite"></p><div class="project-grid">{cards}</div>
+<div class="filters" role="group" aria-label="Filter projects"><button data-filter="all" aria-pressed="true">All work <span>{len(projects):02d}</span></button><button data-filter="applications" aria-pressed="false">Web applications</button><button data-filter="commerce" aria-pressed="false">E-commerce</button><button data-filter="automation" aria-pressed="false">AI & automation</button><button data-filter="cms" aria-pressed="false">CMS websites</button></div><p class="sr-only" id="filter-status" aria-live="polite"></p><div class="project-grid">{cards}</div>
 <aside class="lab-note"><span class="lab-label">FROM MY LAB <span>PERSONAL DEMO</span></span><div><h3>CartPilot AI</h3><p>An experiment in AI shopping assistance and human handoff using Laravel, n8n, Gemini, Supabase, and Telegram.</p></div><a href="cartpilot-demo.html" class="text-link">Explore the demo <span aria-hidden="true">↗</span></a></aside></section>
 <section id="skills" class="section skills-section"><div class="shell"><div class="section-heading"><div><p class="eyebrow">02 / TECHNICAL SKILLS</p><h2>The tools behind<br>the work.</h2></div><p>Backend development at the core, with experience across frontend interfaces, data, and integrations.</p></div><div class="skill-list">{skillrows}</div></div></section>
 <section id="experience" class="section shell"><div class="section-heading"><div><p class="eyebrow">03 / EXPERIENCE</p><h2>Where I’ve<br>made a contribution.</h2></div><a class="text-link" href="cv.html">View full CV ↗</a></div><div class="experience-list">{experience}</div></section>
@@ -185,7 +201,10 @@ main = head('Senior Software Engineer', 'Gourab Mal — 5+ years in web developm
 (ROOT/'index.html').write_text(main)
 
 for p in projects:
-    content = head(f"{p['name']} — {p['category']} Project",p['description'],p['file']) + f'''<main id="main"><section class="case-hero shell"><a class="back-link" href="https://gourabmal.github.io/#work">← Back to selected work</a><p class="eyebrow">{p['category']} / PROJECT OVERVIEW</p><h1>{e(p['name'])}</h1><p class="case-lede">{p['intro']}</p>{tags(p['stack'])}</section><div class="shell"><div class="case-image {p['color']}">{project_visual(p,True)}</div></div><section class="section shell case-content"><div><p class="eyebrow">THE PROJECT</p><h2>What it does.</h2><p>{p['overview']}</p></div><div><p class="eyebrow">MY CONTRIBUTION</p><h2>What I worked on.</h2><ul>{''.join('<li>'+x+'</li>' for x in p['contributions'])}</ul></div></section><div class="case-bottom shell"><a class="button primary" href="https://gourabmal.github.io/#contact">Let’s talk about your project ↗</a><a class="text-link" href="https://gourabmal.github.io/#work">More selected work →</a></div></main>''' + footer()
+    gallery = ''.join(f'<figure class="project-shot"><img src="assets/jpg/{e(filename)}" alt="{e(caption)}" loading="lazy"><figcaption>{e(caption)}</figcaption></figure>' for filename, caption in p.get('gallery', []))
+    if gallery:
+        gallery = '<section class="shell project-gallery" aria-label="Project screenshots">' + gallery + '</section>'
+    content = head(f"{p['name']} — {p['category']} Project",p['description'],p['file']) + f'''<main id="main"><section class="case-hero shell"><a class="back-link" href="https://gourabmal.github.io/#work">← Back to selected work</a><p class="eyebrow">{p['category']} / PROJECT OVERVIEW</p><h1>{e(p['name'])}</h1><p class="case-lede">{p['intro']}</p>{tags(p['stack'])}</section><div class="shell"><div class="case-image {p['color']}">{project_visual(p,True)}</div></div><section class="section shell case-content"><div><p class="eyebrow">THE PROJECT</p><h2>What it does.</h2><p>{p['overview']}</p></div><div><p class="eyebrow">{p.get("detail_label", "MY CONTRIBUTION")}</p><h2>{p.get("detail_title", "What I worked on.")}</h2><ul>{''.join('<li>'+x+'</li>' for x in p['contributions'])}</ul></div></section>{gallery}<div class="case-bottom shell"><a class="button primary" href="https://gourabmal.github.io/#contact">Let’s talk about your project ↗</a><a class="text-link" href="https://gourabmal.github.io/#work">More selected work →</a></div></main>''' + footer()
     (ROOT/p['file']).write_text(content)
 
 # An accessible HTML CV and matching PDF/Word downloads share the same source.
@@ -219,25 +238,13 @@ if in_list: resume += '</ul>'
 demo = head('CartPilot AI — Personal Demo','A personal demo exploring AI shopping assistance and human handoff with Laravel, n8n, Gemini, Supabase, and Telegram.','cartpilot-demo.html')+'''
 <main id="main"><section class="case-hero shell"><a class="back-link" href="https://gourabmal.github.io/#work">← Back to portfolio</a><p class="eyebrow">FROM MY LAB / PERSONAL DEMO PROJECT</p><h1>CartPilot AI</h1><p class="case-lede">AI assistance.<br>A human when it matters.</p><p class="demo-intro">A personal demo exploring product discovery and customer support, with conversation handoff to a human agent on Telegram.</p>'''+tags(['Laravel','n8n','Gemini','Supabase','Telegram API'])+'''</section><div class="shell"><div class="video-placeholder" data-video="YwavwHf12zI"><p class="eyebrow">PROJECT WALKTHROUGH</p><h2>See the demo in action.</h2><button class="button primary load-video">Play video <span aria-hidden="true">▶</span></button><p>Loads a video from YouTube when you press play.</p><a href="https://www.youtube.com/watch?v=YwavwHf12zI" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div></div><section class="section shell case-content"><div><p class="eyebrow">THE EXPERIMENT</p><h2>Connecting AI<br>and human support.</h2><p>This demo combines a website chat interface, Gemini responses, and human handoff. It is a personal project exploring the integration flow.</p></div><div><p class="eyebrow">HOW THE DEMO WORKS</p><ol class="flow-list"><li>A customer sends a message through the chat widget.</li><li>An n8n workflow routes the request to Gemini.</li><li>Supabase broadcasts the response to the chat interface.</li><li>When a human is needed, the conversation moves to Telegram with its context.</li><li>AI responses pause while the human agent replies.</li></ol></div></section><div class="case-bottom shell"><a class="text-link" href="https://gourabmal.github.io/#work">← Explore professional projects</a></div></main>'''+footer()
 (ROOT/'cartpilot-demo.html').write_text(demo)
-(ROOT/'thankyou.html').write_text(head('Get in touch','Contact Gourab Mal about software engineering roles and projects.','thankyou.html')+'''<main id="main" class="shell case-hero"><p class="eyebrow">GET IN TOUCH</p><h1>Let’s connect.</h1><p class="case-lede">Send your message directly by email.</p><a class="button primary" href="mailto:gourabmal4@gmail.com">Email Gourab ↗</a><p class="demo-intro">This page does not send messages automatically.</p><a class="text-link" href="https://gourabmal.github.io/">← Back to portfolio</a></main>'''+footer())
-print('Generated homepage, six project pages, demo, CV, and contact fallback.')
-
-# GitHub Pages has no configurable server redirects; immediate HTML redirects
-# preserve existing links while canonical URLs point to the descriptive pages.
-for old, new in LEGACY_URLS.items():
-    (ROOT / old).write_text(f'''<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project moved | Gourab Mal</title><link rel="canonical" href="{BASE_URL}{new}">
-<meta http-equiv="refresh" content="0;url={new}"></head>
-<body><p>This project has moved. <a href="{new}">View the project</a>.</p></body></html>''')
+print(f'Generated homepage, {len(projects)} project pages, demo, and CV.')
 
 sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
 for file in dict.fromkeys(PAGES):
-    if file == 'thankyou.html':
-        continue
     entry = ET.SubElement(sitemap, 'url')
     ET.SubElement(entry, 'loc').text = BASE_URL + ('' if file == 'index.html' else file)
 ET.ElementTree(sitemap).write(ROOT / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 (ROOT / 'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: ' + BASE_URL + 'sitemap.xml\n')
 (ROOT / '.nojekyll').touch()
-print('Generated legacy redirects, canonical sitemap, and robots.txt.')
+print('Generated canonical sitemap and robots.txt.')

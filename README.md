@@ -17,3 +17,9 @@ Designed as a responsive, easy-to-navigate experience, the site works across des
 ## Contact
 
 Thank you for taking the time to explore my work. Visit the portfolio to learn more about my experience and projects, view my CV, and find my contact and professional profile links.
+
+## Maintaining this version
+
+New project pages include URL Shortner, Naksha Bazar, and wntochat. URL Shortner is not described as multi-tenant, and Naksha Bazar has no live client link. wntochat uses an illustrated cover; detailed features are pending verification.
+
+Edit `scripts/build_site.py` and run `python3 scripts/build_site.py` to regenerate the pages. Keep the PDF and Word downloads in `assets/docs/` synchronized. Do not create or update ZIP archives.
