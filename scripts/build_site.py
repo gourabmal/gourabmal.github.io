@@ -111,10 +111,10 @@ projects = [
              ('Manage global site settings', (1, 0, 0)),
          ],
          gallery=[('url-shortner-create.png', 'The URL creation screen lets team members enter a destination and generate a short link.')]),
-    dict(file='wntochat.html', name='wntochat', category='Social networking app', filter='applications', image='wntochat.jpg', color='sage', width=1440, height=900,
+    dict(file='wntochat.html', name='WntoChat', category='Social networking app', filter='applications', image='wntochat.jpg', color='sage', width=1440, height=900,
          intro='Posts, friends, and real-time chat.', description='A social networking platform with a news feed, friends, groups, and real-time one-to-one and group chat.',
          stack=['Laravel', 'Vue.js', 'Laravel Reverb', 'WebSockets'],
-         overview='wntochat is a social networking web application for individuals, businesses, and organisations. Members share posts with photos, like and comment, connect with friends, browse news and events, and chat one-to-one or in groups. An admin panel manages users, news, and events.',
+         overview='WntoChat is a social networking web application for individuals, businesses, and organisations. Members share posts with photos, like and comment, connect with friends, browse news and events, and chat one-to-one or in groups. An admin panel manages users, news, and events.',
          detail_label='PROJECT HIGHLIGHTS', detail_title='Inside the platform.',
          contributions=['News feed with photo posts, likes, comments, and a virtual gallery.', 'Friend requests and suggestions, plus profiles for individual, business, and organisation accounts.', 'Real-time private and group chat over WebSockets with Laravel Reverb.', 'Admin panel for managing users, news, and events.'],
          gallery=[('wntochat-chat.jpg', 'One-to-one chat: new messages arrive instantly over Laravel Reverb WebSockets.'), ('wntochat-admin.jpg', 'The admin panel for managing users, news, and events.')]),
@@ -158,7 +158,7 @@ projects = [
 
 def project_visual(project, hero=False):
     if project.get('visual') == 'vue':
-        return '''<div class="vue-visual" role="img" aria-label="wntochat project cover with the Vue.js symbol; illustration, not an application screenshot"><svg viewBox="0 0 200 174" aria-hidden="true"><path fill="#41b883" d="M0 0h40l60 104L160 0h40L100 174z"/><path fill="#35495e" d="M40 0h35l25 43 25-43h35l-60 104z"/></svg><div><strong>wntochat</strong><span>Vue.js web application</span><small>Illustrated project cover</small></div></div>'''
+        return '''<div class="vue-visual" role="img" aria-label="WntoChat project cover with the Vue.js symbol; illustration, not an application screenshot"><svg viewBox="0 0 200 174" aria-hidden="true"><path fill="#41b883" d="M0 0h40l60 104L160 0h40L100 174z"/><path fill="#35495e" d="M40 0h35l25 43 25-43h35l-60 104z"/></svg><div><strong>WntoChat</strong><span>Vue.js web application</span><small>Illustrated project cover</small></div></div>'''
     if project['image']:
         return f'<img src="assets/jpg/{project["image"]}" alt="{e(project["name"])} website preview" loading="{"eager" if hero else "lazy"}" width="{project.get("width", 1280)}" height="{project.get("height", 769)}">'
     return '''<div class="writing-visual" aria-label="Illustration of an AI-assisted article workflow"><div class="editor-toolbar"><span></span><span></span><span></span><small>WORDPRESS × CLAUDE</small></div><div class="editor-paper"><span class="editor-label">IDEA → FIRST DRAFT</span><strong>A little inspiration.<br>A head start on writing.</strong><i></i><i></i><i></i><div class="editor-bottom"><span>Article generation</span><span>SEO suggestions</span></div></div></div>'''
@@ -248,6 +248,14 @@ for p in projects:
     (ROOT/p['file']).write_text(content)
 
 # An accessible HTML CV and matching PDF/Word downloads share the same source.
+# Projects shown on the web CV only. The PDF/Word CV must stay at two pages,
+# so these are not in build_cv.py; they are inserted at the top of
+# "Selected Projects" in cv.html.
+web_only_cv_projects = [
+    ('WntoChat – B2B Social Networking Platform', 'Laravel, Vue.js, Laravel Reverb, WebSockets',
+     'Built a B2B social networking platform for people within an organization, with a news feed, friends, groups, and real-time one-to-one and group chat.'),
+]
+
 resume = ''
 in_list = False
 active_section = ''
@@ -258,6 +266,11 @@ for text,style in paragraphs[5:]:
     if style == 'Section':
         active_section = text.strip().casefold()
         resume += '<h2>'+e(text.title())+'</h2>'
+        if active_section == 'selected projects':
+            resume += ''.join(
+                f'<h3>{e(title)}</h3><p class="">{e(stack)}</p><p class="">{e(desc)}</p>'
+                for title, stack, desc in web_only_cv_projects
+            )
         if active_section == 'technical skills':
             resume += ''.join(
                 f'<p><strong>{e(name)}:</strong> {e(", ".join(items))}</p>'
@@ -273,7 +286,7 @@ for text,style in paragraphs[5:]:
             resume += '<p><strong>'+e(label)+':</strong>'+e(items)+'</p>'
     else: resume += '<p class="'+('resume-meta' if style == 'Meta' else '')+'">'+e(text)+'</p>'
 if in_list: resume += '</ul>'
-(ROOT/'cv.html').write_text(head('Curriculum Vitae','Gourab Mal — professional experience, technical skills, education, and courses. Download the latest CV.','cv.html')+f'''<main id="main" class="shell resume-page"><div class="resume-toolbar"><a class="back-link" href="https://gourabmal.github.io/">← Back to portfolio</a><div><a class="button primary" href="assets/docs/Gourab_Mal_CV.pdf" download>Download PDF ↓</a><a class="button secondary" href="assets/docs/Gourab_Mal_CV.docx" download>Word version ↓</a></div></div><article class="resume-sheet"><h1>Gourab Mal</h1><p class="resume-role">Senior Software Engineer</p><p>West Bengal, India · +91 9064884148 · <a href="mailto:gourabmal4@gmail.com">gourabmal4@gmail.com</a></p><p><a href="https://www.linkedin.com/in/gourabmal/">LinkedIn</a> · <a href="https://github.com/gourabmal">GitHub</a> · <a href="https://gourabmal.github.io/">Portfolio</a></p>{resume}</article></main>'''+footer())
+(ROOT/'cv.html').write_text(head('Curriculum Vitae','Gourab Mal — professional experience, technical skills, education, and courses. Download the latest CV.','cv.html')+f'''<main id="main" class="shell resume-page"><div class="resume-toolbar"><a class="back-link" href="https://gourabmal.github.io/">← Back to portfolio</a><div><a class="button primary" href="assets/docs/Gourab_Mal_CV.pdf" download>Download PDF ↓</a><a class="button secondary" href="assets/docs/Gourab_Mal_CV.docx" download>Word version ↓</a></div></div><article class="resume-sheet"><h1>Gourab Mal</h1><p class="resume-role">Senior Software Engineer</p><p>Laravel · PHP · Node.js · Vue.js · AI Integrations</p><p>West Bengal, India · +91 9064884148 · <a href="mailto:gourabmal4@gmail.com">gourabmal4@gmail.com</a></p><p><a href="https://www.linkedin.com/in/gourabmal/">LinkedIn</a> · <a href="https://github.com/gourabmal">GitHub</a> · <a href="https://gourabmal.github.io/">Portfolio</a></p>{resume}</article></main>'''+footer())
 
 demo = head('CartPilot AI — Personal Demo','A personal demo exploring AI shopping assistance and human handoff with Laravel, n8n, Gemini, Supabase, and Telegram.','cartpilot-demo.html')+'''
 <main id="main"><section class="case-hero shell"><a class="back-link" href="https://gourabmal.github.io/#work">← Back to portfolio</a><p class="eyebrow">FROM MY LAB / PERSONAL DEMO PROJECT</p><h1>CartPilot AI</h1><p class="case-lede">AI assistance.<br>A human when it matters.</p><p class="demo-intro">A personal demo exploring product discovery and customer support, with conversation handoff to a human agent on Telegram.</p>'''+tags(['Laravel','n8n','Gemini','Supabase','Telegram API'])+'''</section><div class="shell"><div class="video-placeholder" data-video="YwavwHf12zI"><p class="eyebrow">PROJECT WALKTHROUGH</p><h2>See the demo in action.</h2><button class="button primary load-video">Play video <span aria-hidden="true">▶</span></button><p>Loads a video from YouTube when you press play.</p><a href="https://www.youtube.com/watch?v=YwavwHf12zI" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div></div><section class="section shell case-content"><div><p class="eyebrow">THE EXPERIMENT</p><h2>Connecting AI<br>and human support.</h2><p>This demo combines a website chat interface, Gemini responses, and human handoff. It is a personal project exploring the integration flow.</p></div><div><p class="eyebrow">HOW THE DEMO WORKS</p><ol class="flow-list"><li>A customer sends a message through the chat widget.</li><li>An n8n workflow routes the request to Gemini.</li><li>Supabase broadcasts the response to the chat interface.</li><li>When a human is needed, the conversation moves to Telegram with its context.</li><li>AI responses pause while the human agent replies.</li></ol></div></section><div class="case-bottom shell"><a class="text-link" href="https://gourabmal.github.io/#work">← Explore professional projects</a></div></main>'''+footer()

@@ -26,7 +26,7 @@ I build web applications, APIs, and AI-powered features that turn ideas into pro
 | Project | What it is |
 | --- | --- |
 | **URL Shortner** | Link management platform with Super Admin, Admin, and Member roles, invitation-based onboarding, and role-scoped dashboards. |
-| **wntochat** | Social networking app with a news feed, friends, groups, and real-time one-to-one and group chat. |
+| **WntoChat** | Social networking app with a news feed, friends, groups, and real-time one-to-one and group chat. |
 | **CHIPS** | Electronics e-commerce store with inventory, regional payment gateways, and SMS notifications. |
 | **AI Article Generator & SEO Optimizer** | WordPress plugin that brings AI article generation and SEO suggestions into the dashboard. |
 | **High Quality Meats** | E-commerce platform with order management, payments, and a custom admin dashboard. |
